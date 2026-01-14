@@ -1,0 +1,36 @@
+import 'package:equatable/equatable.dart';
+import '../../domain/entities/book.dart';
+
+abstract class BookEvent extends Equatable {
+  const BookEvent();
+
+  @override
+  List<Object?> get props => [];
+}
+
+class LoadBooksEvent extends BookEvent {}
+
+class CreateBookEvent extends BookEvent {
+  final Book book;
+  const CreateBookEvent(this.book);
+
+  @override
+  List<Object?> get props => [book];
+}
+
+class UpdateBookEvent extends BookEvent {
+  final int id;
+  final Book book;
+  const UpdateBookEvent(this.id, this.book);
+
+  @override
+  List<Object?> get props => [id, book];
+}
+
+class DeleteBookEvent extends BookEvent {
+  final int id;
+  const DeleteBookEvent(this.id);
+
+  @override
+  List<Object?> get props => [id];
+}

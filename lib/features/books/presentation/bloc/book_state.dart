@@ -1,0 +1,37 @@
+import 'package:equatable/equatable.dart';
+import '../../domain/entities/book.dart';
+
+abstract class BookState extends Equatable {
+  const BookState();
+
+  @override
+  List<Object?> get props => [];
+}
+
+class BookInitial extends BookState {}
+
+class BookLoading extends BookState {}
+
+class BookLoaded extends BookState {
+  final List<Book> books;
+  const BookLoaded(this.books);
+
+  @override
+  List<Object?> get props => [books];
+}
+
+class BookOperationSuccess extends BookState {
+  final String message;
+  const BookOperationSuccess(this.message);
+
+  @override
+  List<Object?> get props => [message];
+}
+
+class BookError extends BookState {
+  final String message;
+  const BookError(this.message);
+
+  @override
+  List<Object?> get props => [message];
+}
